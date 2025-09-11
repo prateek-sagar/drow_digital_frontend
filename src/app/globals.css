@@ -1,2 +1,50 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Gothic+A1&display=swap');
 
+@font-face {
+  font-family: "primary";
+  src: url(../../public/font/drowDigital.ttf);
+}
+
+@theme {
+  --color-brand: #C6F906;
+  --font-primary: 'primary', sans-serif;
+  --color-text-primary: #243101;
+}
+
+
+.infinite-scroll-container {
+	overflow: hidden;
+	width: 100%;
+	position: relative;
+}
+
+.infinite-scroll-track {
+    --scroll-percentage: -50%;
+	display: flex;
+	width: max-content;
+    gap: 4px;
+	animation: scroll-left 10s linear infinite;
+}
+
+.scroll-left .infinite-scroll-track {
+	animation-name: scroll-left;
+}
+
+.scroll-right .infinite-scroll-track {
+	animation-name: scroll-right;
+}
+
+@keyframes scroll-left {
+	from { transform: translateX(0); }
+	to { transform: translateX(var(--scroll-percentage)); }
+}
+
+@keyframes scroll-right {
+	from { transform: translateX(var(--scroll-percentage)); }
+	to { transform: translateX(0); }
+}
+
+/* * {
+    outline: red solid 1px;
+} */
